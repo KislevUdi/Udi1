@@ -27,7 +27,6 @@ public class BatteryCharger {
         double high = Double.POSITIVE_INFINITY;
         int index = 0;
         int half = arr.length / 2;
-        System.out.println(half + " / " + arr.length);
         while (index < arr.length) {
             double v = arr[index];
             if(v > low && v < high) {
