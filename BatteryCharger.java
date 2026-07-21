@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class BatteryCharger {
 
@@ -56,5 +57,29 @@ public class BatteryCharger {
         }
         return (low + high) / 2;
     }
-
+ public static void main1(String[] args) {
+        double batteryTarget = 12.6;
+        double batteryIncreaseAmount = 0.06;
+        double increaseRatio = 0.05;
+        Scanner scanner = new Scanner(System.in);
+        double batteryVoltage = 0.0;
+        while (true) {
+            System.out.print("Enter the current battery voltage: ");
+            batteryVoltage = scanner.nextDouble();
+            if (batteryVoltage < batteryTarget) {
+                int cycles = 0;
+                while(batteryVoltage < batteryTarget) {
+                    batteryVoltage += batteryIncreaseAmount + (batteryTarget - batteryVoltage) * increaseRatio;
+                    cycles++;
+                    if(cycles % 3 == 0) {
+                        System.out.printf("After %d cycles, battery voltage is: %.2f V%n", cycles, batteryVoltage);
+                    }
+                }
+                System.out.printf("After %d cycles, battery is Fully Chargedn\n", cycles);
+            } else {
+                break;
+            }
+        }
+        scanner.close();
+    }
 }
