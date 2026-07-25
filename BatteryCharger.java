@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class BatteryCharger {
 
     public static void main(String[] args) {
-        double[] arr = new double[1000000];
+        double[] arr = new double[100000];
         for (int i = 0; i < arr.length; i++) {
             arr[i] = Math.random() * 100;
         }
