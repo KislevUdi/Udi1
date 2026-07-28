@@ -16,4 +16,9 @@ public abstract class BaseShooter {
     public boolean isReady() {
         return Math.random() < 0.05;
     }
+
+    @Override
+    public String toString() {
+        return "BaseShooter";
+    }
 }
